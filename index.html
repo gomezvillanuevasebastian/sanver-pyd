@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanver · Pesos y dimensiones</title>
+<meta name="theme-color" content="#EA6309">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sanver PyD">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: herramienta de trabajo de bodega, directa y amable, cero adornos.
+   IDEA: la etiqueta de embalaje Sanver: franja naranja, datos grandes, sello de estado.
+   PICTURE: el formulario de captura es la imagen; el producto encontrado aparece como etiqueta.
+   COLOUR and TYPE: naranja Sanver #EA6309 dominante, blanco, tinta grafito; Saira (rótulo) + Figtree.
+   LAYOUT: banda naranja con logo y contadores; captura y registros lado a lado arriba de 980px, apilados en teléfono. */
+:root{color-scheme:light dark;
+--or:#EA6309;--or2:light-dark(#c95100,#ff8a3d);--orS:light-dark(#fff1e6,#3a2112);
+--bg:light-dark(#f6f4f1,#151311);--card:light-dark(#fff,#201d1a);--ink:light-dark(#1d1a17,#f3eee9);
+--mut:light-dark(#6d655d,#b3a89d);--line:light-dark(#e6e0d9,#38322c);
+--ok:light-dark(#137a3a,#5fd38c);--okS:light-dark(#e3f5ea,#163222);
+--bl:light-dark(#1f5fbf,#7fb0ff);--blS:light-dark(#e6efff,#17243a);
+--wa:light-dark(#8a5a00,#f2c14e);--waS:light-dark(#fff4d6,#33290f);
+--rd:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Saira Semi Condensed",Figtree,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+header{background:var(--or);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 0}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.top img{height:56px;width:auto;display:block}
+.top h1{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.05;font-weight:800;flex:1 1 220px}
+.top h1 small{display:block;font:500 15px Figtree,sans-serif;opacity:.92}
+.who{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px}
+.who span{white-space:nowrap}.who select{width:auto;min-width:150px;background:#fff;color:#1d1a17;border:0;border-radius:8px;min-height:40px;padding:0 8px;font-weight:600}
+.inst{background:#fff;color:#c95100;border:0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700}.inst[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;max-width:1240px;margin:16px auto 0;background:rgba(255,255,255,.25);border-radius:14px 14px 0 0;overflow:hidden}
+.stats button{background:var(--or);border:0;color:#fff;padding:10px 12px;text-align:left}
+.stats button[aria-pressed=true]{background:#fff;color:var(--or2)}
+.stats .num{font-size:30px;font-weight:800;line-height:1}
+.stats span{display:block;font-size:13px;opacity:.95}
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{font-size:22px;margin:0 0 12px;font-weight:800}
+label,.lab{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:14px 0 6px}
+input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font-size:16px}
+input:focus,select:focus{border-color:var(--or);outline:none}
+.big{font-size:20px;font-weight:700;letter-spacing:.02em}
+.sug{position:relative}
+.sug ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.15);max-height:320px;overflow:auto}
+.sug li button{width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;font-size:14px}
+.sug li button:hover,.sug li button.on{background:var(--orS)}
+.sug b{color:var(--or2)}
+.tag{margin-top:12px;border-radius:12px;border:1.5px dashed var(--or);background:var(--orS);padding:12px 14px;font-size:14px}
+.tag strong{display:block;font-size:16px;line-height:1.3;margin-bottom:6px}
+.tag dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.tag dt{color:var(--mut)}.tag dd{margin:0;font-weight:600}
+.tag.miss{border-color:var(--wa);background:var(--waS)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;min-height:36px}
+.chip.on,.chip:hover{border-color:var(--or);color:var(--or2)}
+.dims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dims label{margin-top:10px}
+.dims input{text-align:right;font-weight:700;padding:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;min-height:46px;text-align:left}
+.seg button[aria-pressed=true]{border-color:var(--or);background:var(--orS);color:var(--or2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.switch{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;font-weight:600;color:var(--ink)}
+.switch input{width:22px;min-height:22px;accent-color:var(--or)}
+.btn{border:0;border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;font-size:16px}
+.pri{background:var(--or);color:#fff}.pri:hover{background:#d45700}
+.sec{background:var(--orS);color:var(--or2)}
+.ghost{background:none;border:1.5px solid var(--line)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.acts .btn{flex:1 1 160px}
+.msg{min-height:22px;margin-top:10px;font-size:14px;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--rd)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 170px}
+.bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--orS);border-radius:12px;padding:8px 10px;margin-bottom:12px;font-size:14px;font-weight:600}
+.bulk[hidden]{display:none}
+.bulk .btn{min-height:40px;font-size:14px;padding:0 12px}
+.list{display:grid;gap:10px}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--wa);border-radius:12px;padding:12px 14px}
+.rec.habilitada{border-left-color:var(--bl)}.rec.cargado{border-left-color:var(--ok)}
+.rec>input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--or)}
+.rec h3{margin:0;font-size:15px;line-height:1.3}
+.rec h3 .k{color:var(--or2);font-family:"Saira Semi Condensed",sans-serif;font-size:17px;margin-right:6px}
+.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px}
+.meas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.meas span{background:var(--bg);border-radius:8px;padding:3px 8px;font-size:13px;white-space:nowrap}
+.meas b{font-family:"Saira Semi Condensed",sans-serif;font-size:15px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-pendiente{background:var(--waS);color:var(--wa)}.b-habilitada{background:var(--blS);color:var(--bl)}.b-cargado{background:var(--okS);color:var(--ok)}
+.b-st{background:var(--bg);color:var(--ink)}
+.ra{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ra button{min-height:38px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);padding:0 10px;font-size:13px;font-weight:600}
+.ra .go{background:var(--or);border-color:var(--or);color:#fff}
+.ra .del{color:var(--rd)}
+.empty{text-align:center;color:var(--mut);padding:36px 12px;border:1.5px dashed var(--line);border-radius:14px}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+.editing{outline:3px solid var(--or)}
+.keyBox{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:30}.keyBox[hidden]{display:none}.keyBox form{max-width:380px;width:100%}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top img{height:44px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dims{grid-template-columns:1fr 1fr}.seg{grid-template-columns:1fr}.who{width:100%}.who select{flex:1}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <img src="logo.png" alt="Sanver Forte">
+    <h1>Pesos y dimensiones<small>Respaldo de captura para cargar después en GSM</small></h1>
+    <div class="who"><span>Responsable</span>
+      <select id="resp" aria-label="Responsable">
+        <option value="">Elige tu nombre</option>
+        <option>ALEXIS</option><option>CECILIA</option><option>KEVIN</option>
+        <option value="__otro">Otro nombre…</option>
+      </select>
+    </div>
+    <button class="inst" id="inst" type="button" hidden>Instalar app</button>
+  </div>
+  <div class="stats" id="stats">
+    <button data-f="todos" aria-pressed="true"><div class="num" id="cTodos">0</div><span>Capturados</span></button>
+    <button data-f="pendiente" aria-pressed="false"><div class="num" id="cPend">0</div><span>Esperan unidad</span></button>
+    <button data-f="habilitada" aria-pressed="false"><div class="num" id="cHab">0</div><span>Listos para GSM</span></button>
+    <button data-f="cargado" aria-pressed="false"><div class="num" id="cCar">0</div><span>Cargados en GSM</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="formCard" aria-labelledby="fT">
+    <h2 id="fT">Nueva captura</h2>
+    <form id="f" autocomplete="off" novalidate>
+      <label for="clave">Clave del producto (IDARTICULO) o descripción</label>
+      <div class="sug">
+        <input id="clave" class="big" inputmode="search" placeholder="Ej. 1525 o alcayata" required>
+        <ul id="sugs" role="listbox" hidden></ul>
+      </div>
+      <div id="tag" hidden></div>
+
+      <label for="unidad">Unidad / embalaje</label>
+      <input id="unidad" list="unidades" placeholder="Ej. CAJA CON 144 PZAS">
+      <datalist id="unidades"></datalist>
+      <div class="chips" id="uChips"></div>
+
+      <div class="dims">
+        <div><label for="peso">Peso kg</label><input id="peso" inputmode="decimal" placeholder="0.000"></div>
+        <div><label for="alto">Alto cm</label><input id="alto" inputmode="decimal" placeholder="0"></div>
+        <div><label for="largo">Largo cm</label><input id="largo" inputmode="decimal" placeholder="0"></div>
+        <div><label for="ancho">Ancho cm</label><input id="ancho" inputmode="decimal" placeholder="0"></div>
+      </div>
+
+      <span class="lab">Estatus</span>
+      <div class="seg" id="estatus" role="group" aria-label="Estatus"></div>
+
+      <div class="row2">
+        <div><label for="fecha">Fecha</label><input id="fecha" type="date"></div>
+        <div><label for="mes">Mes</label><input id="mes" readonly tabindex="-1"></div>
+      </div>
+
+      <label class="switch"><input type="checkbox" id="hab"> La unidad ya está habilitada en GSM</label>
+
+      <div class="acts">
+        <button class="btn pri" type="submit" id="save">Guardar</button>
+        <button class="btn sec" type="button" id="saveMore">Guardar y otra unidad</button>
+        <button class="btn ghost" type="button" id="cancel" hidden>Cancelar edición</button>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+    <p class="note" id="store">Conectando…</p>
+  </section>
+
+  <section aria-labelledby="lT">
+    <div class="tools">
+      <h2 id="lT" style="margin:0 auto 0 0">Registros</h2>
+      <button class="btn pri" id="exp" type="button">Exportar a Excel</button>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar clave, descripción o unidad" aria-label="Buscar">
+      <select id="fResp" aria-label="Filtrar por responsable"><option value="">Todos los responsables</option></select>
+      <select id="fMes" aria-label="Filtrar por mes"><option value="">Todos los meses</option></select>
+    </div>
+    <div class="bulk" id="bulk" hidden>
+      <span id="selN">0 seleccionados</span>
+      <button class="btn sec" type="button" data-b="habilitada">Unidad habilitada</button>
+      <button class="btn pri" type="button" data-b="cargado">Cargado en GSM</button>
+      <button class="btn ghost" type="button" data-b="none">Quitar selección</button>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="note">El botón Exportar descarga lo que ves en la lista (con sus filtros) con las mismas columnas de la hoja “validacion 7”, más el estado en GSM. El nombre del archivo lleva tu nombre y la fecha.</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ESTATUS=['NO REQUIERE MODIFICACION ','PENDIENTE DE MODICAR POR CALIDAD ','YA FUERON CORREGIDOS','PENDIENTE POR REVISAR '];
+const MESES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+const GSM={pendiente:'Espera unidad',habilitada:'Listo para GSM',cargado:'Cargado en GSM'};
+const UNITS=["1 PZA","1 JUEGO","1 PAR","4 PZAS","6 PZAS","12 PZAS","24 PZAS","ATADO CON 6 PZAS","BLISTER CON 2 PZAS","BLISTER CON 3 PZAS","BLISTER CON 4 PZAS","BLISTER CON 6 PZAS","BLISTER CON 10 PZAS","BLISTER CON 16 PZAS","BLISTER CON 20 PZAS","BOLSA CON 1 PAR","BOLSA CON 1 PZA","BOLSA CON 2 PZA","BOLSA CON 4 PZAS","BOLSA CON 5 PZAS","BOLSA CON 10 PZAS","BOLSA CON 12 PZA","BOLSA CON 20 PZAS","BOLSA CON 24 PIEZAS","BOLSA CON 25","BOLSA CON 30 PZAS","BOLSA CON 50 PIEZAS","BOLSA CON 100 PZAS","BOLSA CON 200 PZAS","BOLSA CON 240 PZAS","BOLSA CON UN JUEGO","CAJA CON 1 PZA","CAJA CON 2 PZAS","CAJA CON 3 PZAS","CAJA CON 4 PZAS","CAJA CON 5 PZAS","CAJA CON 6 PZAS","CAJA CON 10 PZAS","CAJA CON 12 PZAS","CAJA CON 20 PZAS","CAJA CON 24 PZAS","CAJA CON 25 PZAS","CAJA CON 30 PZAS","CAJA CON 36 PZAS","CAJA CON 48 PZAS","CAJA CON 50 PZAS","CAJA CON 60 PZAS","CAJA CON 72 PZAS","CAJA CON 100 PZAS","CAJA CON 144 PZAS","CAJA CON 200 PZAS","CAJA CON 6 PARES","CAJA CON 12 JGO","CAJA INTER","CAJA MASTER","EMPAQUE","KILO","CIENTO"];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const mesDe=f=>f?MESES[+f.slice(5,7)-1]||'':'';
+const num=v=>{v=String(v||'').trim().replace(',','.');if(v==='')return null;const n=Number(v);return isFinite(n)?n:NaN};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let toastT;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2600)};
+
+let CAT={},recs=[],est=ESTATUS[3],prod=null,editId=null,filtro='todos',sel=new Set();
+
+/* ---------- responsable recordado ---------- */
+const respSel=$('#resp');
+function setResp(v){if(!v)return;if(![...respSel.options].some(o=>o.value===v)){const o=new Option(v,v);respSel.insertBefore(o,respSel.lastElementChild)}respSel.value=v}
+setResp(ls.get('sv_resp',''));
+respSel.addEventListener('change',()=>{
+  if(respSel.value==='__otro'){respSel.value='';const box=$('#msg');
+    box.innerHTML='';const inp=document.createElement('input');inp.placeholder='Escribe tu nombre y presiona Enter';box.append(inp);inp.focus();
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=inp.value.trim().toUpperCase();if(v){setResp(v);ls.set('sv_resp',v);box.textContent='Listo, capturas como '+v;box.className='msg ok'}}});return}
+  ls.set('sv_resp',respSel.value)});
+
+/* ---------- estatus, unidades, fecha ---------- */
+$('#estatus').innerHTML=ESTATUS.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(s.trim())}</button>`).join('');
+function setEst(v){est=v;document.querySelectorAll('#estatus button').forEach(b=>b.setAttribute('aria-pressed',ESTATUS[b.dataset.i]===v))}
+$('#estatus').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setEst(ESTATUS[b.dataset.i])});
+setEst(ls.get('sv_est',ESTATUS[3]));
+$('#unidades').innerHTML=UNITS.map(u=>`<option value="${esc(u)}">`).join('');
+function chips(){const known=prod?.u||[];const list=[...new Set([...known,'1 PZA','CAJA MASTER','CAJA INTER'])];const cur=$('#unidad').value.trim().toUpperCase();
+  $('#uChips').innerHTML=list.map(u=>`<button type="button" class="chip${u===cur?' on':''}" data-u="${esc(u)}">${known.includes(u)?'★ ':''}${esc(u)}</button>`).join('')}
+$('#uChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){$('#unidad').value=b.dataset.u;chips();$('#peso').focus()}});
+$('#unidad').addEventListener('input',chips);
+const fecha=$('#fecha');const setFecha=v=>{fecha.value=v;$('#mes').value=mesDe(v)};
+fecha.addEventListener('change',()=>$('#mes').value=mesDe(fecha.value));
+setFecha(today());
+
+/* ---------- catálogo y búsqueda ---------- */
+fetch('catalog.json').then(r=>r.json()).then(j=>{CAT=j;if($('#clave').value)pick($('#clave').value.trim(),true)}).catch(()=>{});
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+let sugI=-1,sugL=[];
+function search(q){q=norm(q.trim());if(!q)return[];const out=[];const words=q.split(/\s+/);
+  for(const k in CAT){if(k.startsWith(q))out.push([0,k])}
+  if(!/^\d+$/.test(q))for(const k in CAT){const d=norm(CAT[k][0]);if(words.every(w=>d.includes(w)))out.push([1,k]);if(out.length>40)break}
+  return out.sort((a,b)=>a[0]-b[0]||a[1].length-b[1].length).slice(0,8).map(x=>x[1])}
+function drawSug(){const ul=$('#sugs');if(!sugL.length){ul.hidden=true;return}ul.hidden=false;
+  ul.innerHTML=sugL.map((k,i)=>`<li><button type="button" class="${i===sugI?'on':''}" data-k="${esc(k)}"><b>${esc(k)}</b> · ${esc(CAT[k][0])}</button></li>`).join('')}
+$('#clave').addEventListener('input',e=>{sugL=search(e.target.value);sugI=-1;drawSug();const v=e.target.value.trim();if(CAT[v])pick(v,true);else if(prod&&prod.k!==v)pick(v,true)});
+$('#clave').addEventListener('keydown',e=>{if($('#sugs').hidden)return;
+  if(e.key==='ArrowDown'){sugI=Math.min(sugI+1,sugL.length-1);drawSug();e.preventDefault()}
+  else if(e.key==='ArrowUp'){sugI=Math.max(sugI-1,0);drawSug();e.preventDefault()}
+  else if(e.key==='Enter'&&sugI>=0){e.preventDefault();pick(sugL[sugI])}
+  else if(e.key==='Escape'){sugL=[];drawSug()}});
+$('#sugs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+document.addEventListener('click',e=>{if(!e.target.closest('.sug')){sugL=[];drawSug()}});
+function pick(k,quiet){const c=CAT[k];const tag=$('#tag');
+  if(!quiet){$('#clave').value=k;sugL=[];drawSug()}
+  if(!k){prod=null;tag.hidden=true;chips();return}
+  if(c){prod={k,d:c[0],a:c[1],s:c[2],r:c[3],e:c[4],u:c[5]||[]};tag.className='tag';tag.hidden=false;
+    tag.innerHTML=`<strong>${esc(c[0])}</strong><dl><dt>Almacén</dt><dd>${esc(c[1]||'—')}</dd><dt>Sub almacén</dt><dd>${esc(c[2]||'—')}</dd><dt>Dirección</dt><dd>${esc(c[3]||'—')}</dd><dt>Existencia</dt><dd>${esc(c[4]||'—')}</dd></dl>`;
+    const done=recs.filter(r=>r.id===k);if(done.length)tag.insertAdjacentHTML('beforeend',`<div style="margin-top:6px;font-weight:600">Ya capturado: ${done.map(r=>esc(r.unidad||'sin unidad')).join(', ')}</div>`);
+    if(!quiet)($('#unidad').value?$('#peso'):$('#unidad')).focus()}
+  else{prod={k,d:'',a:'',s:'',r:'',e:'',u:[],manual:true};tag.className='tag miss';tag.hidden=false;
+    tag.innerHTML=`<strong>Clave no encontrada en el catálogo</strong>Escribe la descripción para guardarla:<input id="descM" style="margin-top:6px" placeholder="Descripción del producto">`}
+  chips()}
+
+/* ---------- guardar ---------- */
+function msg(t,ok){const m=$('#msg');m.textContent=t;m.className='msg '+(ok?'ok':'err')}
+function leer(){const k=$('#clave').value.trim();
+  if(!k)return msg('Escribe la clave del producto.');
+  if(!respSel.value||respSel.value==='__otro')return msg('Elige tu nombre en “Responsable” (arriba). Se recordará para la próxima vez.');
+  const p=prod&&prod.k===k?prod:(CAT[k]?(pick(k,true),prod):null);
+  const desc=p?.manual?($('#descM')?.value||'').trim().toUpperCase():(p?.d||'');
+  if(!desc)return msg('Falta la descripción del producto.');
+  const m={peso:num($('#peso').value),alto:num($('#alto').value),largo:num($('#largo').value),ancho:num($('#ancho').value)};
+  for(const x in m)if(Number.isNaN(m[x]))return msg('Revisa '+x+': debe ser un número.');
+  if(Object.values(m).every(v=>v==null))return msg('Captura al menos el peso o una dimensión.');
+  const f=fecha.value||today();
+  return{id:k,desc,alm:p?.a||'',sub:p?.s||'',dir:p?.r||'',exist:p?.e||'',unidad:$('#unidad').value.trim().toUpperCase(),...m,
+    estatus:est,fecha:f,mes:mesDe(f),resp:respSel.value,gsm:$('#hab').checked?'habilitada':'pendiente'}}
+async function guardar(otra){const r=leer();if(!r)return;ls.set('sv_est',est);
+  const btns=[$('#save'),$('#saveMore')];btns.forEach(b=>b.disabled=true);
+  try{if(editId){const old=recs.find(x=>x._id===editId)||{};r.gsm=old.gsm==='cargado'?'cargado':r.gsm;r.gsmFecha=old.gsmFecha||'';r.creado=old.creado||Date.now();await put(editId,r);toast('Cambios guardados');salirEdicion()}
+    else{r.creado=Date.now();r.gsmFecha='';await put('r'+r.creado+Math.random().toString(36).slice(2,6),r);
+      msg('Guardado: '+r.id+' · '+(r.unidad||'sin unidad'),true);
+      ['#unidad','#peso','#alto','#largo','#ancho'].forEach(s=>$(s).value='');
+      if(otra){pick(r.id,true);$('#unidad').focus()}else{$('#clave').value='';pick('');$('#clave').focus()}}
+  }catch(e){msg(e?.code==='quota_exceeded'?'Se llenó el espacio de la base. Exporta y borra registros cargados.':'No se pudo guardar. Intenta de nuevo.')}
+  btns.forEach(b=>b.disabled=false);render()}
+$('#f').addEventListener('submit',e=>{e.preventDefault();guardar(false)});
+$('#saveMore').addEventListener('click',()=>guardar(true));
+function editar(id){const r=recs.find(x=>x._id===id);if(!r)return;editId=id;$('#fT').textContent='Editando captura';$('#cancel').hidden=false;$('#formCard').classList.add('editing');
+  $('#clave').value=r.id;pick(r.id,true);if(prod?.manual&&$('#descM'))$('#descM').value=r.desc;
+  $('#unidad').value=r.unidad||'';['peso','alto','largo','ancho'].forEach(k=>$('#'+k).value=r[k]??'');setEst(r.estatus);setFecha(r.fecha);$('#hab').checked=r.gsm!=='pendiente';
+  if(r.resp)setResp(r.resp);chips();$('#formCard').scrollIntoView({behavior:'smooth',block:'start'});msg('',true)}
+function salirEdicion(){editId=null;$('#fT').textContent='Nueva captura';$('#cancel').hidden=true;$('#formCard').classList.remove('editing');
+  ['#clave','#unidad','#peso','#alto','#largo','#ancho'].forEach(s=>$(s).value='');$('#hab').checked=false;setFecha(today());pick('');msg('',true)}
+$('#cancel').addEventListener('click',salirEdicion);
+
+/* ---------- almacenamiento: solo en este teléfono ---------- */
+function cargarLocal(){recs=ls.get('sv_recs',[]);render()}
+function guardarLocal(){try{localStorage.setItem('sv_recs',JSON.stringify(recs));return true}catch(e){toast('El teléfono no tiene espacio: exporta y borra registros cargados');return false}}
+async function put(id,r){const c={...r,_id:id};const i=recs.findIndex(x=>x._id===id);i>=0?recs[i]=c:recs.push(c);if(!guardarLocal())throw new Error('espacio');render()}
+async function del(id){recs=recs.filter(x=>x._id!==id);guardarLocal();render()}
+async function upd(id,ch){const r=recs.find(x=>x._id===id);if(!r)return;await put(id,{...r,...ch})}
+navigator.storage?.persist?.().catch(()=>{});
+$('#store').textContent='Los datos se guardan en este teléfono. Exporta tu Excel y compártelo con tu coordinador.';
+
+/* ---------- lista ---------- */
+function vista(){const q=norm($('#q').value.trim()),fr=$('#fResp').value,fm=$('#fMes').value;
+  return recs.filter(r=>(filtro==='todos'||r.gsm===filtro)&&(!fr||r.resp===fr)&&(!fm||r.mes===fm)&&(!q||norm([r.id,r.desc,r.unidad].join(' ')).includes(q)))
+    .sort((a,b)=>(b.creado||0)-(a.creado||0))}
+function opts(selId,vals,first){const s=$(selId),cur=s.value;s.innerHTML=`<option value="">${first}</option>`+vals.map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('')}
+const f3=v=>v==null?'—':String(v);
+function render(){
+  $('#cTodos').textContent=recs.length;$('#cPend').textContent=recs.filter(r=>r.gsm==='pendiente').length;
+  $('#cHab').textContent=recs.filter(r=>r.gsm==='habilitada').length;$('#cCar').textContent=recs.filter(r=>r.gsm==='cargado').length;
+  opts('#fResp',[...new Set(recs.map(r=>r.resp).filter(Boolean))].sort(),'Todos los responsables');
+  opts('#fMes',MESES.filter(m=>recs.some(r=>r.mes===m)),'Todos los meses');
+  const v=vista();for(const id of sel)if(!recs.some(r=>r._id===id))sel.delete(id);
+  $('#list').innerHTML=v.length?v.map(r=>`<article class="rec ${esc(r.gsm)}">
+    <input type="checkbox" data-s="${esc(r._id)}" ${sel.has(r._id)?'checked':''} aria-label="Seleccionar ${esc(r.id)}">
+    <div><h3><span class="k">${esc(r.id)}</span>${esc(r.desc)}</h3>
+      <div class="meta"><span>${esc(r.unidad||'Sin unidad')}</span><span>${esc(r.fecha.split('-').reverse().join('/'))}</span><span>${esc(r.resp)}</span></div>
+      <div class="meas"><span>Peso <b>${esc(f3(r.peso))}</b> kg</span><span>Alto <b>${esc(f3(r.alto))}</b></span><span>Largo <b>${esc(f3(r.largo))}</b></span><span>Ancho <b>${esc(f3(r.ancho))}</b> cm</span></div>
+      <div class="meas"><span class="badge b-${esc(r.gsm)}">${esc(GSM[r.gsm]||r.gsm)}${r.gsm==='cargado'&&r.gsmFecha?' · '+esc(r.gsmFecha.split('-').reverse().join('/')):''}</span><span class="badge b-st">${esc((r.estatus||'').trim())}</span></div></div>
+    <div class="ra">${r.gsm==='pendiente'?`<button class="go" data-a="habilitada" data-id="${esc(r._id)}">Unidad habilitada</button>`:''}
+      ${r.gsm==='habilitada'?`<button class="go" data-a="cargado" data-id="${esc(r._id)}">Marcar cargado en GSM</button>`:''}
+      ${r.gsm==='cargado'?`<button data-a="habilitada" data-id="${esc(r._id)}">Deshacer cargado</button>`:''}
+      <button data-a="edit" data-id="${esc(r._id)}">Editar</button><button class="del" data-a="del" data-id="${esc(r._id)}">Borrar</button></div>
+  </article>`).join(''):`<div class="empty">${recs.length?'Nada coincide con el filtro.':'Aún no hay capturas. Escribe una clave a la izquierda para empezar.'}</div>`;
+  $('#bulk').hidden=!sel.size;$('#selN').textContent=sel.size+(sel.size===1?' seleccionado':' seleccionados')}
+['#q','#fResp','#fMes'].forEach(s=>$(s).addEventListener('input',render));
+$('#stats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;document.querySelectorAll('#stats button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+const setGsm=(id,g)=>upd(id,{gsm:g,gsmFecha:g==='cargado'?today():''});
+$('#list').addEventListener('change',e=>{const c=e.target.closest('[data-s]');if(!c)return;c.checked?sel.add(c.dataset.s):sel.delete(c.dataset.s);render()});
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;
+  if(a==='edit')return editar(id);
+  if(a==='del'){if(b.dataset.c){await del(id);toast('Registro borrado')}else{b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Borrar'}},3500)}return}
+  b.disabled=true;try{await setGsm(id,a);toast(a==='cargado'?'Marcado como cargado en GSM':'Listo para cargar en GSM')}catch(err){toast('No se pudo actualizar')}});
+$('#bulk').addEventListener('click',async e=>{const b=e.target.closest('button[data-b]');if(!b)return;
+  if(b.dataset.b==='none'){sel.clear();return render()}
+  const ids=[...sel];b.disabled=true;for(const id of ids){try{await setGsm(id,b.dataset.b)}catch(err){}}b.disabled=false;sel.clear();render();
+  toast(ids.length+' registros actualizados')});
+
+/* ---------- exportar a Excel ---------- */
+function loadX(){if(window.ExcelJS)return Promise.resolve();const srcs=['https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js','https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'];
+  return srcs.reduce((p,src)=>p.catch(()=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.append(s)})),Promise.reject())}
+$('#exp').addEventListener('click',async()=>{const v=vista().slice().reverse();if(!v.length)return toast('No hay registros para exportar');
+  const b=$('#exp');b.disabled=true;b.textContent='Preparando…';
+  try{await loadX();const wb=new ExcelJS.Workbook();const ws=wb.addWorksheet('validacion',{views:[{state:'frozen',ySplit:1}]});
+    const H=['IDARTICULO','DESCRIPCION','Almacen Surtido','Sub almacen surtido','DIRECC','Existencia ','UNIDAD','PESOS','ALTO','LARGO','ANCHO','ESTATUS','FECHA','MES','RESPONSABLES','ESTADO GSM','FECHA CARGA GSM'];
+    const W=[11.5,64,19,33,23,10,21,10,11,11,13,34,11,13,19,17,17];
+    ws.columns=H.map((h,i)=>({header:h,width:W[i]}));
+    const d=s=>{if(!s)return null;const[y,m,dd]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd))};
+    v.forEach(r=>{const idn=/^\d+$/.test(r.id)?Number(r.id):r.id;const ex=r.exist===''||r.exist==null?null:(isFinite(Number(r.exist))?Number(r.exist):r.exist);
+      ws.addRow([idn,r.desc,r.alm,r.sub,r.dir||0,ex,r.unidad,r.peso,r.alto,r.largo,r.ancho,r.estatus,d(r.fecha),r.mes,r.resp,GSM[r.gsm]||r.gsm,d(r.gsmFecha)])});
+    const hr=ws.getRow(1);hr.eachCell((c,i)=>{c.font={bold:true};if(i!==6)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFF00'}};
+      if(i>=16)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEA6309'}},c.font={bold:true,color:{argb:'FFFFFFFF'}}});
+    ws.getColumn(13).numFmt='dd/mm/yyyy';ws.getColumn(17).numFmt='dd/mm/yyyy';
+    ws.autoFilter={from:'A1',to:{row:1,column:H.length}};
+    const buf=await wb.xlsx.writeBuffer();const name='PESOS_Y_DIMENSIONES_'+(respSel.value&&respSel.value!=='__otro'?respSel.value.replace(/[^A-Z0-9]+/gi,'_')+'_':'')+today()+'.xlsx';
+    const url=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const lk=document.createElement('a');lk.href=url;lk.download=name;document.body.append(lk);lk.click();lk.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Excel listo: '+v.length+' registros');
+  }catch(e){toast(navigator.onLine?'No se pudo generar el Excel':'Necesitas internet la primera vez que exportas')}
+  b.disabled=false;b.textContent='Exportar a Excel'});
+
+/* ---------- instalar en el teléfono ---------- */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let bip=null;const ib=$('#inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;ib.hidden=false});
+ib.addEventListener('click',async()=>{if(bip){bip.prompt();await bip.userChoice;bip=null;ib.hidden=true}});
+addEventListener('appinstalled',()=>{ib.hidden=true;toast('App instalada')});
+cargarLocal();
+}
+</script>
+</body>
+</html>
