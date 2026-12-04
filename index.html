@@ -44,7 +44,7 @@ header{background:var(--or);color:#fff;padding:calc(18px + env(safe-area-inset-t
 .who{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px}
 .who span{white-space:nowrap}.who select{width:auto;min-width:150px;background:#fff;color:#1d1a17;border:0;border-radius:8px;min-height:40px;padding:0 8px;font-weight:600}
 .inst{background:#fff;color:#c95100;border:0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700}.inst[hidden]{display:none}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;max-width:1240px;margin:16px auto 0;background:rgba(255,255,255,.25);border-radius:14px 14px 0 0;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;max-width:1240px;margin:16px auto 0;background:rgba(255,255,255,.25);border-radius:14px 14px 0 0;overflow:hidden}
 .stats button{background:var(--or);border:0;color:#fff;padding:10px 12px;text-align:left}
 .stats button[aria-pressed=true]{background:#fff;color:var(--or2)}
 .stats .num{font-size:30px;font-weight:800;line-height:1}
@@ -68,7 +68,7 @@ input:focus,select:focus{border-color:var(--or);outline:none}
 .tag.miss{border-color:var(--wa);background:var(--waS)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;min-height:36px}
-.chip.on,.chip:hover{border-color:var(--or);color:var(--or2)}
+.chip.on,.chip:hover{border-color:var(--or);color:var(--or2)}.chip.on{background:var(--orS)}.chip small{display:block;font-weight:500;font-size:11px;color:var(--mut)}.chip{border-radius:12px;text-align:left}.hint{font-size:14px;color:var(--mut)}
 .dims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .dims label{margin-top:10px}
 .dims input{text-align:right;font-weight:700;padding:8px}
@@ -114,7 +114,7 @@ input:focus,select:focus{border-color:var(--or);outline:none}
 .editing{outline:3px solid var(--or)}
 .keyBox{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:30}.keyBox[hidden]{display:none}.keyBox form{max-width:380px;width:100%}
 @media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top img{height:44px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dims{grid-template-columns:1fr 1fr}.seg{grid-template-columns:1fr}.who{width:100%}.who select{flex:1}}
+@media(max-width:600px){.top img{height:44px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats .num{font-size:24px}.dims{grid-template-columns:1fr 1fr}.seg{grid-template-columns:1fr}.who{width:100%}.who select{flex:1}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
@@ -134,8 +134,7 @@ input:focus,select:focus{border-color:var(--or);outline:none}
   </div>
   <div class="stats" id="stats">
     <button data-f="todos" aria-pressed="true"><div class="num" id="cTodos">0</div><span>Capturados</span></button>
-    <button data-f="pendiente" aria-pressed="false"><div class="num" id="cPend">0</div><span>Esperan unidad</span></button>
-    <button data-f="habilitada" aria-pressed="false"><div class="num" id="cHab">0</div><span>Listos para GSM</span></button>
+    <button data-f="pendiente" aria-pressed="false"><div class="num" id="cPend">0</div><span>Por cargar en GSM</span></button>
     <button data-f="cargado" aria-pressed="false"><div class="num" id="cCar">0</div><span>Cargados en GSM</span></button>
   </div>
 </header>
@@ -152,9 +151,9 @@ input:focus,select:focus{border-color:var(--or);outline:none}
       <div id="tag" hidden></div>
 
       <label for="unidad">Unidad / embalaje</label>
-      <input id="unidad" list="unidades" placeholder="Ej. CAJA CON 144 PZAS">
+      <div class="chips" id="uChips"><span class="hint">Escribe una clave para ver sus unidades.</span></div>
+      <input id="unidad" list="unidades" placeholder="O escribe la unidad si cambió" style="margin-top:8px">
       <datalist id="unidades"></datalist>
-      <div class="chips" id="uChips"></div>
 
       <div class="dims">
         <div><label for="peso">Peso kg</label><input id="peso" inputmode="decimal" placeholder="0.000"></div>
@@ -171,7 +170,6 @@ input:focus,select:focus{border-color:var(--or);outline:none}
         <div><label for="mes">Mes</label><input id="mes" readonly tabindex="-1"></div>
       </div>
 
-      <label class="switch"><input type="checkbox" id="hab"> La unidad ya está habilitada en GSM</label>
 
       <div class="acts">
         <button class="btn pri" type="submit" id="save">Guardar</button>
@@ -195,7 +193,6 @@ input:focus,select:focus{border-color:var(--or);outline:none}
     </div>
     <div class="bulk" id="bulk" hidden>
       <span id="selN">0 seleccionados</span>
-      <button class="btn sec" type="button" data-b="habilitada">Unidad habilitada</button>
       <button class="btn pri" type="button" data-b="cargado">Cargado en GSM</button>
       <button class="btn ghost" type="button" data-b="none">Quitar selección</button>
     </div>
@@ -209,7 +206,7 @@ input:focus,select:focus{border-color:var(--or);outline:none}
 {
 const ESTATUS=['NO REQUIERE MODIFICACION ','PENDIENTE DE MODICAR POR CALIDAD ','YA FUERON CORREGIDOS','PENDIENTE POR REVISAR '];
 const MESES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
-const GSM={pendiente:'Espera unidad',habilitada:'Listo para GSM',cargado:'Cargado en GSM'};
+const GSM={pendiente:'Por cargar en GSM',cargado:'Cargado en GSM'};
 const UNITS=["1 PZA","1 JUEGO","1 PAR","4 PZAS","6 PZAS","12 PZAS","24 PZAS","ATADO CON 6 PZAS","BLISTER CON 2 PZAS","BLISTER CON 3 PZAS","BLISTER CON 4 PZAS","BLISTER CON 6 PZAS","BLISTER CON 10 PZAS","BLISTER CON 16 PZAS","BLISTER CON 20 PZAS","BOLSA CON 1 PAR","BOLSA CON 1 PZA","BOLSA CON 2 PZA","BOLSA CON 4 PZAS","BOLSA CON 5 PZAS","BOLSA CON 10 PZAS","BOLSA CON 12 PZA","BOLSA CON 20 PZAS","BOLSA CON 24 PIEZAS","BOLSA CON 25","BOLSA CON 30 PZAS","BOLSA CON 50 PIEZAS","BOLSA CON 100 PZAS","BOLSA CON 200 PZAS","BOLSA CON 240 PZAS","BOLSA CON UN JUEGO","CAJA CON 1 PZA","CAJA CON 2 PZAS","CAJA CON 3 PZAS","CAJA CON 4 PZAS","CAJA CON 5 PZAS","CAJA CON 6 PZAS","CAJA CON 10 PZAS","CAJA CON 12 PZAS","CAJA CON 20 PZAS","CAJA CON 24 PZAS","CAJA CON 25 PZAS","CAJA CON 30 PZAS","CAJA CON 36 PZAS","CAJA CON 48 PZAS","CAJA CON 50 PZAS","CAJA CON 60 PZAS","CAJA CON 72 PZAS","CAJA CON 100 PZAS","CAJA CON 144 PZAS","CAJA CON 200 PZAS","CAJA CON 6 PARES","CAJA CON 12 JGO","CAJA INTER","CAJA MASTER","EMPAQUE","KILO","CIENTO"];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -237,8 +234,9 @@ function setEst(v){est=v;document.querySelectorAll('#estatus button').forEach(b=
 $('#estatus').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setEst(ESTATUS[b.dataset.i])});
 setEst(ls.get('sv_est',ESTATUS[3]));
 $('#unidades').innerHTML=UNITS.map(u=>`<option value="${esc(u)}">`).join('');
-function chips(){const known=prod?.u||[];const list=[...new Set([...known,'1 PZA','CAJA MASTER','CAJA INTER'])];const cur=$('#unidad').value.trim().toUpperCase();
-  $('#uChips').innerHTML=list.map(u=>`<button type="button" class="chip${u===cur?' on':''}" data-u="${esc(u)}">${known.includes(u)?'★ ':''}${esc(u)}</button>`).join('')}
+function chips(){const list=prod?.uu||[];const cur=$('#unidad').value.trim().toUpperCase();
+  $('#uChips').innerHTML=list.length?list.map(([u,bc])=>`<button type="button" class="chip${u===cur?' on':''}" data-u="${esc(u)}">${esc(u)}${bc?`<small>${esc(bc)}</small>`:''}</button>`).join('')
+    :`<span class="hint">${prod?'Esta clave no tiene unidades registradas: escríbela abajo.':'Escribe una clave para ver sus unidades.'}</span>`}
 $('#uChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){$('#unidad').value=b.dataset.u;chips();$('#peso').focus()}});
 $('#unidad').addEventListener('input',chips);
 const fecha=$('#fecha');const setFecha=v=>{fecha.value=v;$('#mes').value=mesDe(v)};
@@ -246,16 +244,19 @@ fecha.addEventListener('change',()=>$('#mes').value=mesDe(fecha.value));
 setFecha(today());
 
 /* ---------- catálogo y búsqueda ---------- */
-fetch('catalog.json').then(r=>r.json()).then(j=>{CAT=j;if($('#clave').value)pick($('#clave').value.trim(),true)}).catch(()=>{});
+let ND={},BC={};$('#clave').placeholder='Cargando catálogo…';
+fetch('catalog.json').then(r=>r.json()).then(j=>{CAT=j;for(const k in j){ND[k]=norm(j[k][0]);for(const x of j[k][5]||[])if(x[1])BC[x[1]]=[k,x[0]]}
+  $('#clave').placeholder='Clave, descripción o código de barras';if($('#clave').value)pick($('#clave').value.trim(),true)}).catch(()=>{$('#clave').placeholder='Clave del producto'});
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
 let sugI=-1,sugL=[];
 function search(q){q=norm(q.trim());if(!q)return[];const out=[];const words=q.split(/\s+/);
   for(const k in CAT){if(k.startsWith(q))out.push([0,k])}
-  if(!/^\d+$/.test(q))for(const k in CAT){const d=norm(CAT[k][0]);if(words.every(w=>d.includes(w)))out.push([1,k]);if(out.length>40)break}
+  if(BC[q])out.unshift([-1,BC[q][0]]);
+  if(!/^\d+$/.test(q))for(const k in ND){const d=ND[k];if(words.every(w=>d.includes(w)))out.push([1,k]);if(out.length>60)break}
   return out.sort((a,b)=>a[0]-b[0]||a[1].length-b[1].length).slice(0,8).map(x=>x[1])}
 function drawSug(){const ul=$('#sugs');if(!sugL.length){ul.hidden=true;return}ul.hidden=false;
   ul.innerHTML=sugL.map((k,i)=>`<li><button type="button" class="${i===sugI?'on':''}" data-k="${esc(k)}"><b>${esc(k)}</b> · ${esc(CAT[k][0])}</button></li>`).join('')}
-$('#clave').addEventListener('input',e=>{sugL=search(e.target.value);sugI=-1;drawSug();const v=e.target.value.trim();if(CAT[v])pick(v,true);else if(prod&&prod.k!==v)pick(v,true)});
+$('#clave').addEventListener('input',e=>{const bv=e.target.value.trim();if(BC[bv]){const[k,u]=BC[bv];sugL=[];drawSug();pick(k);$('#unidad').value=u;chips();$('#peso').focus();return}sugL=CAT[bv]?[]:search(e.target.value);sugI=-1;drawSug();const v=e.target.value.trim();if(CAT[v])pick(v,true);else if(prod&&prod.k!==v)pick(v,true)});
 $('#clave').addEventListener('keydown',e=>{if($('#sugs').hidden)return;
   if(e.key==='ArrowDown'){sugI=Math.min(sugI+1,sugL.length-1);drawSug();e.preventDefault()}
   else if(e.key==='ArrowUp'){sugI=Math.max(sugI-1,0);drawSug();e.preventDefault()}
@@ -266,11 +267,11 @@ document.addEventListener('click',e=>{if(!e.target.closest('.sug')){sugL=[];draw
 function pick(k,quiet){const c=CAT[k];const tag=$('#tag');
   if(!quiet){$('#clave').value=k;sugL=[];drawSug()}
   if(!k){prod=null;tag.hidden=true;chips();return}
-  if(c){prod={k,d:c[0],a:c[1],s:c[2],r:c[3],e:c[4],u:c[5]||[]};tag.className='tag';tag.hidden=false;
-    tag.innerHTML=`<strong>${esc(c[0])}</strong><dl><dt>Almacén</dt><dd>${esc(c[1]||'—')}</dd><dt>Sub almacén</dt><dd>${esc(c[2]||'—')}</dd><dt>Dirección</dt><dd>${esc(c[3]||'—')}</dd><dt>Existencia</dt><dd>${esc(c[4]||'—')}</dd></dl>`;
+  if(c){prod={k,d:c[0],a:c[1],s:c[2],r:c[3],e:c[4],uu:c[5]||[],u:(c[5]||[]).map(x=>x[0])};tag.className='tag';tag.hidden=false;
+    tag.innerHTML=`<strong>${esc(c[0])}</strong><dl>${c[6]?`<dt>Marca</dt><dd>${esc(c[6])}</dd>`:''}<dt>Almacén</dt><dd>${esc(c[1]||'—')}</dd><dt>Sub almacén</dt><dd>${esc(c[2]||'—')}</dd><dt>Dirección</dt><dd>${esc(c[3]||'—')}</dd><dt>Existencia</dt><dd>${esc(c[4]||'—')}</dd></dl>`;
     const done=recs.filter(r=>r.id===k);if(done.length)tag.insertAdjacentHTML('beforeend',`<div style="margin-top:6px;font-weight:600">Ya capturado: ${done.map(r=>esc(r.unidad||'sin unidad')).join(', ')}</div>`);
     if(!quiet)($('#unidad').value?$('#peso'):$('#unidad')).focus()}
-  else{prod={k,d:'',a:'',s:'',r:'',e:'',u:[],manual:true};tag.className='tag miss';tag.hidden=false;
+  else{prod={k,d:'',a:'',s:'',r:'',e:'',u:[],uu:[],manual:true};tag.className='tag miss';tag.hidden=false;
     tag.innerHTML=`<strong>Clave no encontrada en el catálogo</strong>Escribe la descripción para guardarla:<input id="descM" style="margin-top:6px" placeholder="Descripción del producto">`}
   chips()}
 
@@ -287,7 +288,7 @@ function leer(){const k=$('#clave').value.trim();
   if(Object.values(m).every(v=>v==null))return msg('Captura al menos el peso o una dimensión.');
   const f=fecha.value||today();
   return{id:k,desc,alm:p?.a||'',sub:p?.s||'',dir:p?.r||'',exist:p?.e||'',unidad:$('#unidad').value.trim().toUpperCase(),...m,
-    estatus:est,fecha:f,mes:mesDe(f),resp:respSel.value,gsm:$('#hab').checked?'habilitada':'pendiente'}}
+    estatus:est,fecha:f,mes:mesDe(f),resp:respSel.value,gsm:'pendiente'}}
 async function guardar(otra){const r=leer();if(!r)return;ls.set('sv_est',est);
   const btns=[$('#save'),$('#saveMore')];btns.forEach(b=>b.disabled=true);
   try{if(editId){const old=recs.find(x=>x._id===editId)||{};r.gsm=old.gsm==='cargado'?'cargado':r.gsm;r.gsmFecha=old.gsmFecha||'';r.creado=old.creado||Date.now();await put(editId,r);toast('Cambios guardados');salirEdicion()}
@@ -301,14 +302,14 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();guardar(false)});
 $('#saveMore').addEventListener('click',()=>guardar(true));
 function editar(id){const r=recs.find(x=>x._id===id);if(!r)return;editId=id;$('#fT').textContent='Editando captura';$('#cancel').hidden=false;$('#formCard').classList.add('editing');
   $('#clave').value=r.id;pick(r.id,true);if(prod?.manual&&$('#descM'))$('#descM').value=r.desc;
-  $('#unidad').value=r.unidad||'';['peso','alto','largo','ancho'].forEach(k=>$('#'+k).value=r[k]??'');setEst(r.estatus);setFecha(r.fecha);$('#hab').checked=r.gsm!=='pendiente';
+  $('#unidad').value=r.unidad||'';['peso','alto','largo','ancho'].forEach(k=>$('#'+k).value=r[k]??'');setEst(r.estatus);setFecha(r.fecha);
   if(r.resp)setResp(r.resp);chips();$('#formCard').scrollIntoView({behavior:'smooth',block:'start'});msg('',true)}
 function salirEdicion(){editId=null;$('#fT').textContent='Nueva captura';$('#cancel').hidden=true;$('#formCard').classList.remove('editing');
-  ['#clave','#unidad','#peso','#alto','#largo','#ancho'].forEach(s=>$(s).value='');$('#hab').checked=false;setFecha(today());pick('');msg('',true)}
+  ['#clave','#unidad','#peso','#alto','#largo','#ancho'].forEach(s=>$(s).value='');setFecha(today());pick('');msg('',true)}
 $('#cancel').addEventListener('click',salirEdicion);
 
 /* ---------- almacenamiento: solo en este teléfono ---------- */
-function cargarLocal(){recs=ls.get('sv_recs',[]);render()}
+function cargarLocal(){recs=ls.get('sv_recs',[]).map(r=>r.gsm==='habilitada'?{...r,gsm:'pendiente'}:r);render()}
 function guardarLocal(){try{localStorage.setItem('sv_recs',JSON.stringify(recs));return true}catch(e){toast('El teléfono no tiene espacio: exporta y borra registros cargados');return false}}
 async function put(id,r){const c={...r,_id:id};const i=recs.findIndex(x=>x._id===id);i>=0?recs[i]=c:recs.push(c);if(!guardarLocal())throw new Error('espacio');render()}
 async function del(id){recs=recs.filter(x=>x._id!==id);guardarLocal();render()}
@@ -324,7 +325,7 @@ function opts(selId,vals,first){const s=$(selId),cur=s.value;s.innerHTML=`<optio
 const f3=v=>v==null?'—':String(v);
 function render(){
   $('#cTodos').textContent=recs.length;$('#cPend').textContent=recs.filter(r=>r.gsm==='pendiente').length;
-  $('#cHab').textContent=recs.filter(r=>r.gsm==='habilitada').length;$('#cCar').textContent=recs.filter(r=>r.gsm==='cargado').length;
+  $('#cCar').textContent=recs.filter(r=>r.gsm==='cargado').length;
   opts('#fResp',[...new Set(recs.map(r=>r.resp).filter(Boolean))].sort(),'Todos los responsables');
   opts('#fMes',MESES.filter(m=>recs.some(r=>r.mes===m)),'Todos los meses');
   const v=vista();for(const id of sel)if(!recs.some(r=>r._id===id))sel.delete(id);
@@ -334,9 +335,7 @@ function render(){
       <div class="meta"><span>${esc(r.unidad||'Sin unidad')}</span><span>${esc(r.fecha.split('-').reverse().join('/'))}</span><span>${esc(r.resp)}</span></div>
       <div class="meas"><span>Peso <b>${esc(f3(r.peso))}</b> kg</span><span>Alto <b>${esc(f3(r.alto))}</b></span><span>Largo <b>${esc(f3(r.largo))}</b></span><span>Ancho <b>${esc(f3(r.ancho))}</b> cm</span></div>
       <div class="meas"><span class="badge b-${esc(r.gsm)}">${esc(GSM[r.gsm]||r.gsm)}${r.gsm==='cargado'&&r.gsmFecha?' · '+esc(r.gsmFecha.split('-').reverse().join('/')):''}</span><span class="badge b-st">${esc((r.estatus||'').trim())}</span></div></div>
-    <div class="ra">${r.gsm==='pendiente'?`<button class="go" data-a="habilitada" data-id="${esc(r._id)}">Unidad habilitada</button>`:''}
-      ${r.gsm==='habilitada'?`<button class="go" data-a="cargado" data-id="${esc(r._id)}">Marcar cargado en GSM</button>`:''}
-      ${r.gsm==='cargado'?`<button data-a="habilitada" data-id="${esc(r._id)}">Deshacer cargado</button>`:''}
+    <div class="ra">${r.gsm!=='cargado'?`<button class="go" data-a="cargado" data-id="${esc(r._id)}">Marcar cargado en GSM</button>`:`<button data-a="pendiente" data-id="${esc(r._id)}">Deshacer cargado</button>`}
       <button data-a="edit" data-id="${esc(r._id)}">Editar</button><button class="del" data-a="del" data-id="${esc(r._id)}">Borrar</button></div>
   </article>`).join(''):`<div class="empty">${recs.length?'Nada coincide con el filtro.':'Aún no hay capturas. Escribe una clave a la izquierda para empezar.'}</div>`;
   $('#bulk').hidden=!sel.size;$('#selN').textContent=sel.size+(sel.size===1?' seleccionado':' seleccionados')}
@@ -347,7 +346,7 @@ $('#list').addEventListener('change',e=>{const c=e.target.closest('[data-s]');if
 $('#list').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;
   if(a==='edit')return editar(id);
   if(a==='del'){if(b.dataset.c){await del(id);toast('Registro borrado')}else{b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Borrar'}},3500)}return}
-  b.disabled=true;try{await setGsm(id,a);toast(a==='cargado'?'Marcado como cargado en GSM':'Listo para cargar en GSM')}catch(err){toast('No se pudo actualizar')}});
+  b.disabled=true;try{await setGsm(id,a);toast(a==='cargado'?'Marcado como cargado en GSM':'Regresado a por cargar en GSM')}catch(err){toast('No se pudo actualizar')}});
 $('#bulk').addEventListener('click',async e=>{const b=e.target.closest('button[data-b]');if(!b)return;
   if(b.dataset.b==='none'){sel.clear();return render()}
   const ids=[...sel];b.disabled=true;for(const id of ids){try{await setGsm(id,b.dataset.b)}catch(err){}}b.disabled=false;sel.clear();render();
