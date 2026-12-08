@@ -197,7 +197,7 @@ input:focus,select:focus{border-color:var(--or);outline:none}
       <button class="btn ghost" type="button" data-b="none">Quitar selección</button>
     </div>
     <div class="list" id="list"></div>
-    <p class="note">El botón Exportar descarga lo que ves en la lista (con sus filtros) con las mismas columnas de la hoja “validacion 7”, más el estado en GSM. El nombre del archivo lleva tu nombre y la fecha.</p>
+    <p class="note">El botón Exportar descarga lo que ves en la lista (con sus filtros) con las mismas columnas de la hoja “validacion 7”, más el estado en GSM, y una hoja “PRESENTACIONES” con cuántas unidades distintas tiene cada clave. El nombre del archivo lleva tu nombre y la fecha.</p>
   </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -368,6 +368,14 @@ $('#exp').addEventListener('click',async()=>{const v=vista().slice().reverse();i
       if(i>=16)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEA6309'}},c.font={bold:true,color:{argb:'FFFFFFFF'}}});
     ws.getColumn(13).numFmt='dd/mm/yyyy';ws.getColumn(17).numFmt='dd/mm/yyyy';
     ws.autoFilter={from:'A1',to:{row:1,column:H.length}};
+    const ws2=wb.addWorksheet('PRESENTACIONES',{views:[{state:'frozen',ySplit:1}]});
+    ws2.columns=[{header:'IDARTICULO',width:12},{header:'DESCRIPCION',width:64},{header:'PRESENTACIONES',width:16},{header:'UNIDADES',width:70}];
+    const g=new Map();v.forEach(r=>{if(!g.has(r.id))g.set(r.id,{d:r.desc,u:new Set()});const u=String(r.unidad||'').trim().toUpperCase();if(u)g.get(r.id).u.add(u)});
+    let tot=0;for(const[k,x]of g){tot+=x.u.size;ws2.addRow([/^\d+$/.test(k)?Number(k):k,x.d,x.u.size,[...x.u].join(', ')])}
+    const tr=ws2.addRow(['TOTAL',g.size+' claves',tot,'']);tr.font={bold:true};
+    ws2.getRow(1).eachCell(c=>{c.font={bold:true};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFF00'}}});
+    ws2.getColumn(3).alignment={horizontal:'center'};
+    ws2.autoFilter={from:'A1',to:{row:1,column:4}};
     const buf=await wb.xlsx.writeBuffer();const name='PESOS_Y_DIMENSIONES_'+(respSel.value&&respSel.value!=='__otro'?respSel.value.replace(/[^A-Z0-9]+/gi,'_')+'_':'')+today()+'.xlsx';
     const url=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const lk=document.createElement('a');lk.href=url;lk.download=name;document.body.append(lk);lk.click();lk.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Excel listo: '+v.length+' registros');
   }catch(e){toast(navigator.onLine?'No se pudo generar el Excel':'Necesitas internet la primera vez que exportas')}
