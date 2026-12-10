@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanver · Garantías</title>
+<meta name="theme-color" content="#EA6309">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Garantías">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Misma familia visual que la app de pesos y dimensiones: banda naranja Sanver, datos grandes, cero adornos. */
+:root{color-scheme:light dark;
+--or:#EA6309;--or2:light-dark(#c95100,#ff8a3d);--orS:light-dark(#fff1e6,#3a2112);
+--bg:light-dark(#f6f4f1,#151311);--card:light-dark(#fff,#201d1a);--ink:light-dark(#1d1a17,#f3eee9);
+--mut:light-dark(#6d655d,#b3a89d);--line:light-dark(#e6e0d9,#38322c);
+--ok:light-dark(#137a3a,#5fd38c);--okS:light-dark(#e3f5ea,#163222);
+--wa:light-dark(#8a5a00,#f2c14e);--waS:light-dark(#fff4d6,#33290f);
+--rd:light-dark(#b42318,#ff8a80);--rdS:light-dark(#fdecea,#3a1714)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3,.num{font-family:"Saira Semi Condensed",Figtree,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--or);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 0;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:14px;max-width:1100px;margin:auto}
+.top img{height:46px;width:auto;display:block}
+.top h1{margin:0;font-size:clamp(20px,3vw,28px);line-height:1.05;font-weight:800;flex:1}
+.top h1 small{display:block;font:500 14px Figtree,sans-serif;opacity:.92}
+.icon-btn{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;font-size:20px}
+.tabs{display:flex;gap:4px;max-width:1100px;margin:12px auto 0}
+.tabs button{flex:1;border:0;background:transparent;color:#fff;padding:10px 8px 12px;font-weight:700;border-bottom:4px solid transparent;opacity:.85}
+.tabs button[aria-selected=true]{border-color:#fff;opacity:1}
+main{max-width:1100px;margin:auto;padding:16px max(4vw,12px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:22px;font-weight:800;color:var(--or2)}
+.card h2 small{font:500 14px Figtree,sans-serif;color:var(--mut);margin-left:6px}
+.grid{display:grid;gap:12px 16px;grid-template-columns:1fr}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
+label,.lab{display:block;font-weight:600;font-size:14px;margin:0 0 4px;color:var(--mut)}
+label .req{color:var(--or2)}
+input,select,textarea{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px;min-height:50px;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--or);outline:none}
+.big{font-family:"Saira Semi Condensed",sans-serif;font-size:26px;font-weight:800;letter-spacing:.5px}
+.with{display:flex;gap:8px}.with input{flex:1}
+.mini{border:1.5px solid var(--or);background:var(--orS);color:var(--or2);border-radius:12px;padding:0 14px;font-weight:700;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;font-weight:600;font-size:15px;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+details.card>summary{list-style:none;cursor:pointer}
+details.card>summary::-webkit-details-marker{display:none}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(4vw,12px) calc(12px + env(safe-area-inset-bottom));z-index:6}
+.bar .in{max-width:1100px;margin:auto;display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:18px;min-height:54px}
+.btn.pri{background:var(--or);color:#fff;flex:1}
+.btn.pri:disabled{opacity:.55}
+.btn.sec{background:var(--card);border:1.5px solid var(--line)}
+.mode{font-size:14px;color:var(--mut);margin:0 0 12px}
+.mode b{color:var(--ink)}
+.list{display:grid;gap:10px}
+@media(min-width:720px){.list{grid-template-columns:1fr 1fr}}
+.ot{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ot .r1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ot .num{font-size:24px;font-weight:800;color:var(--or2)}
+.ot .d{font-size:14px;color:var(--mut)}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--okS);color:var(--ok)}
+.st.p{background:var(--waS);color:var(--wa)}.st.c{background:var(--rdS);color:var(--rd)}
+.filters{margin:10px 0 14px}
+.empty{color:var(--mut);text-align:center;padding:24px}
+.setup{max-width:620px;margin:24px auto}
+.setup p{margin:6px 0 12px}
+.setup ol{padding-left:20px}
+.err{background:var(--rdS);color:var(--rd);border-radius:12px;padding:10px 12px;font-weight:600}
+.okb{background:var(--okS);color:var(--ok);border-radius:12px;padding:10px 12px;font-weight:600}
+.muted{color:var(--mut);font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d1a17;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:9;max-width:92vw;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#toast.e{background:var(--rd)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+.pend{background:var(--waS);color:var(--wa);border-radius:12px;padding:10px 12px;font-weight:600;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <img src="logo.png" alt="Sanver Forte">
+    <h1>Garantías<small id="sub">Matriz de órdenes de trabajo</small></h1>
+    <button class="icon-btn" id="btnAjustes" type="button" aria-label="Ajustes" hidden>⚙</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" hidden>
+    <button role="tab" id="tNueva" aria-selected="true" data-v="captura">Capturar</button>
+    <button role="tab" id="tBuscar" aria-selected="false" data-v="buscar">Buscar / editar</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Configuración inicial y sesión -->
+  <section id="vSetup" class="card setup" hidden></section>
+
+  <!-- Captura / edición -->
+  <section id="vCaptura" hidden>
+    <div id="pendBox" class="pend" hidden><span id="pendTxt"></span><button class="mini" id="btnReintentar" type="button">Enviar ahora</button></div>
+    <p class="mode" id="modo"></p>
+    <form id="f" autocomplete="off" novalidate>
+      <section class="card">
+        <h2>Asignación</h2>
+        <div class="grid">
+          <div><label for="folio">Folio de OT <span class="req">*</span></label><input id="folio" class="big" inputmode="numeric" required></div>
+          <div><label for="fecha_asig">Fecha de asignación <span class="req">*</span></label><div class="with"><input id="fecha_asig" type="date" required><button type="button" class="mini" data-hoy="fecha_asig">Hoy</button></div></div>
+          <div class="full"><span class="lab">Tipo de servicio <span class="req">*</span></span><div class="chips" id="c_tipo" data-campo="tipo"></div></div>
+          <div class="full"><span class="lab">Empresa <span class="req">*</span></span><div class="chips" id="c_empresa" data-campo="empresa"></div></div>
+          <div><label for="estatus">Estatus del equipo <span class="req">*</span></label><select id="estatus" required></select></div>
+          <div><label for="responsable">Responsable / sucursal <span class="req">*</span></label><input id="responsable" list="dl_resp" placeholder="Escribe para buscar" required><datalist id="dl_resp"></datalist></div>
+          <div><label for="cliente">Nombre del cliente</label><input id="cliente" placeholder="N/A"></div>
+          <div><span class="lab">Categoría del cliente</span><div class="chips" id="c_categoria" data-campo="categoria"></div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Equipo</h2>
+        <div class="grid">
+          <div><label for="recepcion">Recepción de equipo</label><div class="with"><input id="recepcion" type="date"><button type="button" class="mini" data-hoy="recepcion">Hoy</button></div></div>
+          <div><label for="clave">Clave</label><input id="clave" inputmode="numeric" placeholder="Ej. 41000"></div>
+          <div><label for="marca">Marca</label><input id="marca" placeholder="Se llena sola si la dejas vacía y hay fórmula"></div>
+          <div><label for="serie">Número de serie o activo</label><input id="serie" placeholder="S/N"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Diagnóstico y garantía</h2>
+        <div class="grid">
+          <div><label for="fecha_diag">Fecha de diagnóstico</label><div class="with"><input id="fecha_diag" type="date"><button type="button" class="mini" data-hoy="fecha_diag">Hoy</button></div></div>
+          <div><label for="tecnico">Técnico</label><input id="tecnico" list="dl_tec"><datalist id="dl_tec"></datalist></div>
+          <div class="full"><label for="dictamen">Dictamen</label><textarea id="dictamen"></textarea></div>
+          <div><span class="lab">¿Procedió a garantía?</span><div class="chips" id="c_procedio" data-campo="procedio"></div></div>
+          <div><label for="costo_ref">Costo de refacción</label><input id="costo_ref" inputmode="decimal" placeholder="0"></div>
+          <div><label for="clave_ref">Clave de refacción o núm. de parte</label><input id="clave_ref" placeholder="N/A"></div>
+          <div><label for="desc_ref">Descripción de la refacción</label><input id="desc_ref" placeholder="N/A"></div>
+          <div><label for="fecha_rep">Fecha de reparación</label><div class="with"><input id="fecha_rep" type="date"><button type="button" class="mini" data-hoy="fecha_rep">Hoy</button></div></div>
+          <div><label for="fecha_ent">Fecha de entrega</label><div class="with"><input id="fecha_ent" type="date"><button type="button" class="mini" data-hoy="fecha_ent">Hoy</button></div></div>
+        </div>
+      </section>
+
+      <details class="card" id="secDigital">
+        <summary><h2>Atención digital <small>horas de los mensajes</small></h2></summary>
+        <div class="grid" style="margin-top:10px">
+          <div><label for="h_primer">Primer mensaje</label><div class="with"><input id="h_primer" type="time"><button type="button" class="mini" data-ahora="h_primer">Ahora</button></div></div>
+          <div><label for="h_resp">Respuesta de garantías</label><div class="with"><input id="h_resp" type="time"><button type="button" class="mini" data-ahora="h_resp">Ahora</button></div></div>
+          <div class="full"><label for="h_resol">Asignación de folio o resolución vía remota</label><div class="with"><input id="h_resol" type="time"><button type="button" class="mini" data-ahora="h_resol">Ahora</button></div></div>
+        </div>
+      </details>
+
+      <section class="card">
+        <h2>Observaciones</h2>
+        <textarea id="observ" aria-label="Observaciones"></textarea>
+      </section>
+    </form>
+  </section>
+
+  <!-- Buscar -->
+  <section id="vBuscar" hidden>
+    <div class="card">
+      <label for="q">Buscar por folio, responsable, cliente o estatus</label>
+      <input id="q" type="search" placeholder="Ej. 9470 o TIHUATLAN">
+      <div class="chips filters" id="fil">
+        <button type="button" data-f="todas" aria-pressed="true">Recientes</button>
+        <button type="button" data-f="pend" aria-pressed="false">Pendientes</button>
+        <button type="button" data-f="hoy" aria-pressed="false">De hoy</button>
+      </div>
+      <div class="muted" id="cuenta"></div>
+    </div>
+    <div class="list" id="lista"></div>
+  </section>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <button class="btn sec" id="btnLimpiar" type="button">Limpiar</button>
+    <button class="btn pri" id="btnGuardar" type="button">Guardar en la matriz</button>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="msal-browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
