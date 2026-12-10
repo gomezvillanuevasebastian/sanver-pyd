@@ -56,7 +56,7 @@ function toast(t, err) { const e = $('#toast'); e.textContent = t; e.className =
 
 /* ---------- configuración: llega con el enlace de instalación (#cfg=...) ---------- */
 function leerCfgDelEnlace() {
-  const m = /[#&]cfg=([^&]+)/.exec(location.hash);
+  const m = /[#&?]cfg=([^&#]+)/.exec(location.search + location.hash);
   if (!m) return;
   try {
     const j = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')))));
@@ -275,11 +275,11 @@ function setup(html) {
 }
 function pantallaSinConfig() {
   setup(`<h2>Falta el enlace de instalación</h2>
-  <p>Abre esta app desde el enlace de instalación que te mandó tu jefe (es largo y termina con <b>#cfg=…</b>). Solo se hace una vez por teléfono.</p>
+  <p>Abre esta app desde el enlace de instalación que te mandó tu jefe (es largo y trae <b>cfg=</b>). Solo se hace una vez por teléfono.</p>
   <p class="muted">También puedes pegar aquí ese enlace completo:</p>
-  <input id="sUrl" inputmode="url" placeholder="https://gomezvillanuevasebastian.github.io/sanver-pyd/garantias/#cfg=…">
+  <input id="sUrl" inputmode="url" placeholder="Pega aquí el enlace completo">
   <button class="btn pri" id="sGo" type="button" style="width:100%;margin-top:12px">Conectar</button>`);
-  $('#sGo').onclick = () => { const u = $('#sUrl').value.trim(); const i = u.indexOf('#'); if (i < 0) { toast('Ese enlace no trae la configuración.', true); return; } location.hash = u.slice(i); location.reload(); };
+  $('#sGo').onclick = () => { const u = $('#sUrl').value.trim(); const m = /cfg=([A-Za-z0-9_\-+\/=]+)/.exec(u); if (!m) { toast('Ese enlace no trae la configuración.', true); return; } location.replace(location.pathname + '?cfg=' + m[1]); };
 }
 function pedirNombre() {
   const prev = LS.get('sg_quien', '');
