@@ -276,10 +276,10 @@ function setup(html) {
 function pantallaSinConfig() {
   setup(`<h2>Falta el enlace de instalación</h2>
   <p>Abre esta app desde el enlace de instalación que te mandó tu jefe (es largo y trae <b>cfg=</b>). Solo se hace una vez por teléfono.</p>
-  <p class="muted">También puedes pegar aquí ese enlace completo:</p>
-  <input id="sUrl" inputmode="url" placeholder="Pega aquí el enlace completo">
+  <p class="muted">O pega aquí el enlace completo o solo el <b>código de instalación</b> (empieza con eyJ):</p>
+  <input id="sUrl" inputmode="url" placeholder="eyJ…">
   <button class="btn pri" id="sGo" type="button" style="width:100%;margin-top:12px">Conectar</button>`);
-  $('#sGo').onclick = () => { const u = $('#sUrl').value.trim(); const m = /cfg=([A-Za-z0-9_\-+\/=]+)/.exec(u); if (!m) { toast('Ese enlace no trae la configuración.', true); return; } location.replace(location.pathname + '?cfg=' + m[1]); };
+  $('#sGo').onclick = () => { const u = $('#sUrl').value.trim(); const m = /(eyJ[A-Za-z0-9_\-+\/=]{20,})/.exec(u.replace(/\s+/g, '')); if (!m) { toast('No encontré el código de instalación (empieza con eyJ).', true); return; } location.replace(location.pathname + '?cfg=' + m[1]); };
 }
 function pedirNombre() {
   const prev = LS.get('sg_quien', '');
